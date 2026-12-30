@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om N. Mane | Portfolio</title>
+    <style>
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080b16;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: rgba(8, 11, 22, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #20243b;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #9b70ff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #c7c9d5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a47aff;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            max-width: 1200px;
+            min-height: 620px;
+            margin: auto;
+            padding: 80px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .welcome,
+        .section-label {
+            color: #a47aff;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero h1 span,
+        .section-title span {
+            color: #a47aff;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            color: #b4b8cc;
+        }
+
+        .description {
+            color: #9299af;
+            margin: 25px 0;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: linear-gradient(135deg, #7547ef, #a45dff);
+            color: white;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 25px #7547ef66;
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid #a47aff;
+        }
+
+        /* PROFILE */
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-circle {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7547ef, #1b9cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 60px #7547ef55;
+            border: 8px solid #20243b;
+        }
+
+        .profile-circle span {
+            font-size: 75px;
+            font-weight: bold;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 85px 25px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 38px;
+            margin: 12px 0 35px;
+        }
+
+        /* ABOUT */
+
+        .about-card {
+            background: #111629;
+            border: 1px solid #252b46;
+            border-radius: 15px;
+            padding: 35px;
+            color: #aeb5c9;
+            text-align: left;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* SKILLS */
+
+        .skills-container,
+        .projects-container,
+        .certificate-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card,
+        .project-card,
+        .certificate-card {
+            background: #111629;
+            padding: 30px;
+            border: 1px solid #252b46;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover,
+        .project-card:hover,
+        .certificate-card:hover {
+            transform: translateY(-7px);
+            border-color: #966aff;
+            box-shadow: 0 8px 30px #7547ef20;
+        }
+
+        .skill-card h3,
+        .project-card h3,
+        .certificate-card h3 {
+            color: #b28bff;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p,
+        .project-card p,
+        .certificate-card p {
+            color: #9da5ba;
+        }
+
+        .projects-container,
+        .certificate-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .project-icon {
+            font-size: 30px;
+            font-weight: bold;
+            color: #9b70ff;
+            margin-bottom: 15px;
+        }
+
+        .tech {
+            display: inline-block;
+            margin-top: 20px;
+            color: #a47aff;
+            font-size: 13px;
+        }
+
+        /* CERTIFICATES */
+
+        .certificate-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .certificate-card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #a47aff;
+            font-weight: bold;
+        }
+
+        /* CONTACT */
+
+        .contact-card {
+            background: #111629;
+            border: 1px solid #252b46;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .contact-card p {
+            color: #aeb5c9;
+            margin-bottom: 25px;
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 22px;
+            border: 1px solid #966aff;
+            border-radius: 7px;
+            color: #b28bff;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            background: #7547ef;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #060812;
+            border-top: 1px solid #20243b;
+            color: #858ca3;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .projects-container,
+            .certificate-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .skills-container,
+            .projects-container,
+            .certificate-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .profile-circle span {
+                font-size: 55px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">OM<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Om N. Mane</span></h1>
+
+            <h2>Student | Aspiring Developer</h2>
+
+            <p class="description">
+                Passionate about technology, programming and creating
+                innovative digital experiences. Welcome to my personal
+                portfolio website.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">Explore My Work</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="profile-circle">
+                <span>OM</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+
+        <p class="section-label">GET TO KNOW ME</p>
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-card">
+            <p>
+                Hello! I'm Om N. Mane, a student interested in
+                technology and software development.
+
+                I enjoy learning programming languages, exploring
+                new technologies and improving my technical skills.
+
+                My goal is to develop creative and useful digital
+                solutions while continuously growing as a developer.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+
+        <p class="section-label">WHAT I KNOW</p>
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Webpage Structure</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Web Design & Styling</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>C Programming</h3>
+                <p>Programming Fundamentals</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>IBM SkillsBuild</h3>
+                <p>Technical Learning</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+
+        <p class="section-label">MY WORK</p>
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <div class="project-icon">01</div>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A responsive personal portfolio website
+                    developed using HTML and CSS.
+                </p>
+                <span class="tech">HTML • CSS</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">02</div>
+                <h3>C Programming</h3>
+                <p>
+                    Programming exercises and basic applications
+                    created while learning C.
+                </p>
+                <span class="tech">C Language</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">03</div>
+                <h3>Upcoming Projects</h3>
+                <p>
+                    Exploring new technologies and working
+                    towards developing more projects.
+                </p>
+                <span class="tech">Learning</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="section">
+
+        <p class="section-label">MY ACHIEVEMENTS</p>
+        <h2 class="section-title">My <span>Certificates</span></h2>
+
+        <div class="certificate-container">
+
+            <div class="certificate-card">
+                <div class="certificate-icon">🏆</div>
+                <h3>IBM Certificate 01</h3>
+                <p>IBM SkillsBuild</p>
+                <a href="certificates/certificate1.pdf"
+                   target="_blank">View Certificate ↗</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">🏆</div>
+                <h3>IBM Certificate 02</h3>
+                <p>IBM SkillsBuild</p>
+                <a href="certificates/certificate2.pdf"
+                   target="_blank">View Certificate ↗</a>
+            </div>
+
+            <div class="certificate-card">
+                <div class="certificate-icon">🏆</div>
+                <h3>IBM Certificate 03</h3>
+                <p>IBM SkillsBuild</p>
+                <a href="certificates/certificate3.pdf"
+                   target="_blank">View Certificate ↗</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+
+        <p class="section-label">LET'S CONNECT</p>
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-card">
+
+            <p>Interested in connecting or exploring my work?</p>
+
+            <a href="https://github.com/YOUR_USERNAME"
+               target="_blank" class="contact-link">
+                GitHub Profile ↗
+            </a>
+
+            <a href="mailto:YOUR_EMAIL@gmail.com"
+               class="contact-link">
+                Email Me ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Om N. Mane. All Rights Reserved.</p>
+        <p>Designed with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>
